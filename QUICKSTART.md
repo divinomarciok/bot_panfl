@@ -55,7 +55,7 @@ npm start
 Terminal 2 - Monitor de Fila:
 ```bash
 source venv/bin/activate
-python bot/queue_monitor.py
+PYTHONPATH=/home/divinopc/repos/softwareclaude/app_precos_claude:$PYTHONPATH python bot/queue_monitor.py
 ```
 
 ## ✅ Primeira Vez
