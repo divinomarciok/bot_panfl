@@ -1,0 +1,72 @@
+{
+  "supermercados": [
+    {
+      "nome": "Assaí Atacadista",
+      "aliases": ["assai", "assaí", "atacadão assai", "atacadao assai", "assai atacadista", "acai"],
+      "ativo": true
+    },
+    {
+      "nome": "CABRAL E MAIA LTDA",
+      "aliases": ["cabral e maia", "cabral", "maia", "cabral maia"],
+      "ativo": true
+    },
+    {
+      "nome": "Campeão Supermercado",
+      "aliases": ["campeao", "campeão", "campeao supermercado", "super campeao", "super campeão"],
+      "ativo": true
+    },
+    {
+      "nome": "Campeão Supermercados",
+      "aliases": ["campeao supermercados", "campeão supermercados", "rede campeao"],
+      "ativo": true
+    },
+    {
+      "nome": "Lojas Jataí",
+      "aliases": ["jatai", "jataí", "lojas jatai", "loja jatai", "jatahy"],
+      "ativo": true
+    },
+    {
+      "nome": "Rede Store Supermercados",
+      "aliases": ["store", "rede store", "store supermercados", "store super"],
+      "ativo": true
+    },
+    {
+      "nome": "Reis",
+      "aliases": ["reis", "supermercado reis", "mercado reis"],
+      "ativo": true
+    },
+    {
+      "nome": "Selo Campeão",
+      "aliases": ["selo campeao", "selo campeão", "selo", "campeao selo"],
+      "ativo": true
+    },
+    {
+      "nome": "Selo Campeão Rio Verde",
+      "aliases": ["selo rio verde", "selo campeao rio verde", "selo rioverde", "rio verde"],
+      "ativo": true
+    },
+    {
+      "nome": "Store Supermercados",
+      "aliases": ["store", "store supermercados", "store super", "supermercados store"],
+      "ativo": true
+    },
+    {
+      "nome": "SUPERMERCADO PAEZE LTDA",
+      "aliases": ["paeze", "supermercado paeze", "paeze ltda", "mercado paeze"],
+      "ativo": true
+    },
+    {
+      "nome": "Super Selo",
+      "aliases": ["super selo", "superselo", "selo super"],
+      "ativo": true
+    },
+    {
+      "nome": "Tremendão Atacarejo",
+      "aliases": ["tremendao", "tremendão", "tremendao atacarejo", "atacarejo tremendao", "tremendao atacado"],
+      "ativo": true
+    }
+  ],
+  "ultima_atualizacao": "2025-10-15T17:48:00Z",
+  "versao": "1.0.0",
+  "observacoes": "Lista gerada automaticamente do banco de dados. Supermercados 'Desconhecido' e 'Supermercado Teste' foram excluídos propositalmente."
+}

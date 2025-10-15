@@ -96,6 +96,21 @@ class QueueMonitor:
             # Marca como processando
             self.processando.add(nome_arquivo)
 
+            # 0. Verificar se existe metadata.json
+            supermercado_manual = None
+            metadata_path = caminho.with_suffix('.json')
+
+            if metadata_path.exists():
+                try:
+                    with open(metadata_path, 'r', encoding='utf-8') as f:
+                        metadata = json.load(f)
+                        supermercado_manual = metadata.get('supermercado')
+
+                        if supermercado_manual:
+                            logger.info(f"🏪 Supermercado do metadata: {supermercado_manual}")
+                except Exception as e:
+                    logger.warning(f"Erro ao ler metadata: {e}")
+
             # 1. Processa a imagem com LLM
             logger.info(f"Chamando processador LLM para {nome_arquivo}...")
             resultado = processar_panfleto(str(caminho))
@@ -103,6 +118,11 @@ class QueueMonitor:
             if not resultado or "error" in resultado:
                 logger.error(f"Erro no processamento LLM: {resultado.get('error', 'Desconhecido')}")
                 return False
+
+            # 1.5. Sobrescrever supermercado se fornecido no metadata
+            if supermercado_manual:
+                resultado['supermercado'] = supermercado_manual
+                logger.info(f"✅ Supermercado aplicado: {supermercado_manual}")
 
             # 2. Salva JSON em arquivo de log
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -124,6 +144,13 @@ class QueueMonitor:
             destino = PROCESSED_FOLDER / novo_nome
 
             shutil.move(str(caminho), str(destino))
+
+            # 4.5. Move metadata.json se existir
+            if metadata_path.exists():
+                metadata_destino = PROCESSED_FOLDER / f"{timestamp}_{metadata_path.name}"
+                shutil.move(str(metadata_path), str(metadata_destino))
+                logger.info(f"📋 Metadata movido: {metadata_path.name} → {metadata_destino.name}")
+
             logger.info(f"✅ Processado com sucesso: {nome_arquivo} → {novo_nome}")
 
             # Resumo

@@ -12,11 +12,13 @@ load_dotenv()
 # Diretórios
 BASE_DIR = Path(__file__).parent.parent
 QUEUE_FOLDER = BASE_DIR / os.getenv("QUEUE_FOLDER", "queue")
+WAITING_FOLDER = BASE_DIR / os.getenv("WAITING_FOLDER", "waiting")
 PROCESSED_FOLDER = BASE_DIR / os.getenv("PROCESSED_FOLDER", "processed")
 LOG_FOLDER = BASE_DIR / os.getenv("LOG_FOLDER", "logs")
 
 # Cria diretórios se não existirem
 QUEUE_FOLDER.mkdir(exist_ok=True)
+WAITING_FOLDER.mkdir(exist_ok=True)
 PROCESSED_FOLDER.mkdir(exist_ok=True)
 LOG_FOLDER.mkdir(exist_ok=True)
 
