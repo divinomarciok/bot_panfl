@@ -1,0 +1,11 @@
+# Processador de Panfletos (dependência local)
+-e ../app_precos_claude
+
+# Monitoramento de arquivos
+watchdog==4.0.0
+
+# API Web (opcional, para status do bot)
+flask==3.0.0
+
+# Utilitários
+python-dotenv==1.0.0
